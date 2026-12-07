@@ -1,0 +1,30 @@
+<section class="section alt" id="staffing">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker">Staffing Solutions &amp; EdTech</span>
+      <h2>The right people, <span class="grad-text">trained for AI.</span></h2>
+      <p class="lead">Technology only works when skilled people run it. We place them — and we train them.</p>
+    </div>
+    <div class="split">
+      <article class="panel light reveal">
+        <span class="kicker">Staffing Solutions</span>
+        <h3>Talent on demand — screened by AI, vetted by people.</h3>
+        <p><%= C.staffing.intro %></p>
+        <div class="mini"><% C.staffing.models.forEach(m => { %><div><b><%= m[0] %></b><span><%= m[1] %></span></div><% }) %></div>
+        <p class="label">Skills we place</p>
+        <div class="chips"><% C.staffing.skills.forEach(s => { %><span class="chip"><%= s %></span><% }) %></div>
+        <a href="/staffing-solutions" class="btn btn-outline mt-2">Hire talent</a>
+      </article>
+      <article class="panel panel-brand reveal" id="edtech">
+        <span class="kicker">EdTech</span>
+        <h3>Learning that adapts to every learner.</h3>
+        <p><%= C.edtech.intro %></p>
+        <div class="mini"><% C.edtech.offerings.forEach(m => { %><div><b><%= m[0] %></b><span><%= m[1] %></span></div><% }) %></div>
+        <p class="label">Career programs</p>
+        <div class="chips"><% C.edtech.programs.forEach(s => { %><span class="chip"><%= s %></span><% }) %></div>
+        <p class="mt-1"><b>Learn → Certify → Get placed.</b> EdTech graduates feed directly into EZYO Staffing.</p>
+        <a href="/edtech" class="btn btn-mint mt-1" style="background:#fff;color:var(--navy)">Explore EdTech</a>
+      </article>
+    </div>
+  </div>
+</section>

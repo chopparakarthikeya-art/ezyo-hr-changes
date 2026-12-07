@@ -1,0 +1,22 @@
+<% const icon = (n) => include('icon', { name: n }); %>
+<section class="section<%= typeof alt !== 'undefined' && alt ? ' alt' : '' %>" id="ai-solutions">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker">Complete AI Solutions</span>
+      <h2>Every kind of AI your business needs, <span class="grad-text">made EZY.</span></h2>
+      <p class="lead">From agents that run workflows to voice, vision and analytics — one partner, one roadmap, measurable outcomes.</p>
+    </div>
+    <div class="grid g3">
+      <% C.aiSolutions.slice(0, typeof limit !== 'undefined' ? limit : 99).forEach((s, n) => { %>
+      <a class="card reveal" href="/ai-solutions/<%= s.slug %>">
+        <span class="card-num"><%= String(n+1).padStart(2,'0') %></span>
+        <span class="ic"><%- icon(s.icon) %></span>
+        <h3><%= s.name %></h3>
+        <p><%= s.summary %></p>
+        <span class="link-arrow">Explore solution →</span>
+      </a>
+      <% }) %>
+    </div>
+    <% if (typeof limit !== 'undefined') { %><div class="center mt-2"><a href="/ai-solutions" class="btn btn-outline">View all <%= C.aiSolutions.length %> AI solutions</a></div><% } %>
+  </div>
+</section>

@@ -1,0 +1,16 @@
+<%- include('../partials/head') %><%- include('../partials/header') %>
+<% const icon = (n) => include('../partials/icon', { name: n }); %>
+<%- include('../partials/page-hero', { kicker: 'AI Report', title: i.name + ' AI Report', lead: 'AI stack, KPIs and a 90-day rollout plan for ' + i.name.toLowerCase() + '.' }) %>
+<section class="section">
+  <div class="container detail">
+    <article>
+      <div class="light-report"><%- include('../partials/report-box', { i }) %></div>
+      <div class="prose mt-2"><h2>Recommended starting point</h2><p>Begin with <a class="link-arrow" href="/products/<%= i.products[0] %>"><%= prodMap[i.products[0]].name %></a> on one workflow, measure against your current baseline for 30 days, then expand using the rollout above.</p></div>
+    </article>
+    <aside>
+      <div class="box dark"><h3>Get this plan for your business</h3><p style="margin-bottom:1rem">We'll tailor this report with your real numbers in a free AI audit.</p><a href="/contact" class="btn btn-mint">Book a free AI audit</a></div>
+      <div class="box"><h3>More reports</h3><ul class="checklist"><% C.industries.filter(x => x.slug !== i.slug).forEach(x => { %><li><%- icon('report') %><a href="/ai-reports/<%= x.slug %>"><%= x.name %></a></li><% }) %></ul></div>
+    </aside>
+  </div>
+</section>
+<%- include('../partials/footer') %>

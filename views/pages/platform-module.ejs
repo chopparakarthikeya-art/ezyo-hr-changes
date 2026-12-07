@@ -1,0 +1,212 @@
+
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<%
+  const icon = (name) => include('../partials/icon', { name });
+%>
+
+<!-- Page Hero -->
+<section class="page-hero">
+  <div class="container">
+
+    <nav aria-label="Breadcrumb">
+      <ol class="crumbs">
+        <li><a href="/">Home</a></li>
+        <li><a href="/products">Products</a></li>
+        <li>
+          <a href="/products/<%= pl.slug %>">
+            <%= p.name %>
+          </a>
+        </li>
+        <li>
+          <span aria-current="page"><%= m.name %></span>
+        </li>
+      </ol>
+    </nav>
+
+    <p class="kicker" style="margin-top: 1.4rem">
+      <%= p.name %> · Module
+    </p>
+
+    <h1><%= m.name %></h1>
+
+    <p class="lead"><%= m.summary %></p>
+
+    <!-- Hero Buttons -->
+    <div class="hero-ctas">
+
+      <a href="/products/<%= pl.slug %>#demo" class="btn btn-mint">
+        Book a demo
+      </a>
+
+      <a href="/products/<%= pl.slug %>" class="btn btn-mint">
+        Get started with EZY HR
+      </a>
+
+      <button class="btn btn-ghost" data-open-chat>
+        Ask AI about this module
+      </button>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- Module Details Section -->
+<section class="section">
+  <div class="container detail">
+
+    <div>
+
+      <!-- Features -->
+      <div class="sec-head left">
+        <span class="kicker">Features</span>
+        <h2>What you get</h2>
+      </div>
+
+      <div class="grid g2">
+        <% (m.features || []).forEach(function(f) { %>
+
+          <div class="card feat">
+            <span class="ic">
+              <%- icon('check') %>
+            </span>
+
+            <p><%= f %></p>
+          </div>
+
+        <% }) %>
+      </div>
+
+      <!-- AI Features -->
+      <div class="box dark mt-2">
+
+        <span class="kicker" style="color: var(--mint)">
+          ✦ AI in this module
+        </span>
+
+        <ul class="checklist mt-1 on-dark">
+
+          <% (m.ai || []).forEach(function(a) { %>
+
+            <li>
+              <%- icon('spark') %>
+              <span><%= a %></span>
+            </li>
+
+          <% }) %>
+
+        </ul>
+
+      </div>
+
+      <!-- Related Modules -->
+      <div class="sec-head left mt-3">
+        <span class="kicker">Part of <%= p.name %></span>
+        <h2>Works with every other module</h2>
+      </div>
+
+      <div class="grid g3">
+
+        <% (pl.modules || [])
+          .filter(function(x) {
+            return x.slug !== m.slug;
+          })
+          .slice(0, 6)
+          .forEach(function(x) { %>
+
+            <a class="card"
+               href="/products/<%= pl.slug %>/<%= x.slug %>">
+
+              <span class="ic">
+                <%- icon(x.icon) %>
+              </span>
+
+              <h3><%= x.name %></h3>
+
+              <span class="link-arrow">Explore →</span>
+
+            </a>
+
+        <% }) %>
+
+      </div>
+
+    </div>
+
+    <!-- Sidebar -->
+    <aside>
+
+      <!-- Product Modules Navigation -->
+      <div class="box">
+
+        <h3><%= p.name %> modules</h3>
+
+        <ul class="mod-nav">
+
+          <% (pl.modules || []).forEach(function(x) { %>
+
+            <li>
+              <a
+                href="/products/<%= pl.slug %>/<%= x.slug %>"
+                <%- x.slug === m.slug
+                  ? 'aria-current="page" class="on"'
+                  : '' %>>
+                <%= x.name %>
+              </a>
+            </li>
+
+          <% }) %>
+
+        </ul>
+
+        <a class="link-arrow mt-1"
+           href="/products/<%= pl.slug %>">
+          Product overview →
+        </a>
+
+      </div>
+
+      <!-- Demo -->
+      <div class="box dark">
+
+        <h3>See it live</h3>
+
+        <p style="margin-bottom: 1rem">
+          Book a 30-minute demo of <%= m.name %>
+          set up for your company.
+        </p>
+
+        <a href="/products/<%= pl.slug %>#demo"
+           class="btn btn-mint">
+          Book a demo
+        </a>
+
+      </div>
+
+      <!-- AI Assistant -->
+      <div class="box">
+
+        <h3>Have a question?</h3>
+
+        <p style="color: var(--muted); margin-bottom: .8rem">
+          Our AI assistant knows every feature of <%= p.name %>.
+        </p>
+
+        <button class="btn btn-outline btn-sm" data-open-chat>
+          Ask EZYO AI
+        </button>
+
+      </div>
+
+    </aside>
+
+  </div>
+</section>
+
+<!-- Bottom CTA -->
+<%- include('../partials/sec-cta', { tight: true }) %>
+
+<!-- Footer -->
+<%- include('../partials/footer') %>

@@ -1,0 +1,47 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<% const icon = (n) => include('../partials/icon', { name: n }); %>
+<section class="hero">
+  <img class="hero-mark" src="/img/ezyo-mark.png" alt="" width="520" height="520">
+  <div class="container">
+    <div>
+      <span class="hero-badge"><span class="pulse"></span> Complete AI solutions for SMBs &amp; enterprises</span>
+      <h1>Everything Made <span class="mint">EZY</span> with AI that runs your business.</h1>
+      <p class="lead">Don't just build another chatbot. EZYO builds AI agents and automation that save time, reduce costs, increase sales and replace repetitive manual work — backed by IT staffing and EdTech.</p>
+      <div class="hero-ctas">
+        <a href="/#ai-finder" class="btn btn-mint">Find my AI solution →</a>
+        <a href="/products" class="btn btn-ghost">Explore AI products</a>
+      </div>
+      <div class="hero-points">
+        <span><%- icon('check') %>Live in 2–4 weeks</span><span><%- icon('check') %>Regional languages</span><span><%- icon('check') %>Setup + monthly plan</span>
+      </div>
+    </div>
+    <div class="console" aria-label="Example of EZYO AI agents at work">
+      <div class="console-top"><span class="dots"><i></i><i></i><i></i></span><span>ezyo · agent activity</span><span class="live">● live</span></div>
+      <ul class="feed" id="feed"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="sec-head left reveal" style="max-width:860px">
+      <span class="kicker">Our point of view</span>
+      <h2>AI is not a feature you bolt on. It's a <span class="grad-text">business you build</span> — measured in hours saved, costs cut and sales won.</h2>
+    </div>
+    <div class="outcomes reveal"><% C.site.outcomes.forEach(o => { %><div><b><%= o.title %></b><p><%= o.text %></p></div><% }) %></div>
+    <div class="focus reveal"><% C.site.focusAreas.forEach((f, n) => { %><div><i>0<%= n+1 %></i><%= f %></div><% }) %></div>
+  </div>
+</section>
+
+<%- include('../partials/sec-solutions', { limit: 6, alt: true }) %>
+<%- include('../partials/sec-industries') %>
+<%- include('../partials/sec-products') %>
+<%- include('../partials/sec-why') %>
+<%- include('../partials/sec-partners') %>
+<%- include('../partials/sec-staff-edu') %>
+<%- include('../partials/sec-reports') %>
+<%- include('../partials/sec-finder') %>
+<%- include('../partials/sec-faq') %>
+<%- include('../partials/sec-cta') %>
+<%- include('../partials/footer') %>

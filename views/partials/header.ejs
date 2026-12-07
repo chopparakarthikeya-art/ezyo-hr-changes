@@ -1,0 +1,137 @@
+<% const icon = (n) => include('icon', { name: n }); const act = (p) => (path === p || path.startsWith(p + '/')) ? ' active' : ''; %>
+<div class="topbar">
+  <div class="container">
+    <div class="topbar-l">
+      <a class="ti" href="mailto:<%= C.site.email %>"><%- icon('mail') %><%= C.site.email %></a>
+      <span class="ti hide-sm"><%- icon('clock') %>24/7 AI support</span>
+    </div>
+    <div class="topbar-r">
+      <span class="tagline-pill"><%= C.site.tagline %></span>
+      <div class="socials hide-sm">
+        <% Object.entries(C.site.social).filter(e => e[1]).forEach(([s, url]) => { %><a href="<%= url %>" target="_blank" rel="noopener" aria-label="EZYO on <%= s %>"><%- icon(s) %></a><% }) %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<header class="header" id="header">
+  <div class="container">
+    <a href="/" class="brand" aria-label="EZYO home">
+      <img src="/img/ezyo-logo-sm.png" alt="EZYO logo" width="145" height="38">
+      <span class="brand-tag">Everything<br>Made EZY</span>
+    </a>
+
+    <nav class="nav" aria-label="Main navigation">
+      <div class="nav-item">
+        <a class="nav-link<%= act('/ai-solutions') %>" href="/ai-solutions" aria-haspopup="true">AI Solutions <%- icon('down') %></a>
+        <div class="mega" role="menu">
+          <div class="container mega-in">
+            <div class="mega-grid">
+              <p class="mega-title">Complete AI solutions</p>
+              <% C.aiSolutions.forEach(s => { %>
+              <a class="mega-link" href="/ai-solutions/<%= s.slug %>" role="menuitem"><span class="mi"><%- icon(s.icon) %></span><span><b><%= s.name %></b><span><%= s.summary.split(/[—.]/)[0] %></span></span></a>
+              <% }) %>
+            </div>
+            <div class="mega-feature">
+              <span class="kicker">Free</span>
+              <h4>Not sure where AI fits?</h4>
+              <p>Answer four questions and our AI Solution Finder recommends the products and savings for your business.</p>
+              <a href="/#ai-finder" class="btn btn-mint btn-sm">Try the AI Solution Finder</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-item">
+        <a class="nav-link<%= act('/industries') %>" href="/industries" aria-haspopup="true">Industries <%- icon('down') %></a>
+        <div class="mega" role="menu">
+          <div class="container mega-in">
+            <div class="mega-grid">
+              <p class="mega-title">AI built for your industry</p>
+              <% C.industries.forEach(i => { %>
+              <a class="mega-link" href="/industries/<%= i.slug %>" role="menuitem"><span class="mi"><%- icon(i.icon) %></span><span><b><%= i.name %></b><span><%= i.useCases.slice(0,2).join(' · ') %></span></span></a>
+              <% }) %>
+            </div>
+            <div class="mega-feature">
+              <span class="kicker">AI Reports</span>
+              <h4>Granular reports by industry</h4>
+              <p>The AI stack, KPIs and a 90-day rollout plan for your sector.</p>
+              <a href="/ai-reports" class="btn btn-mint btn-sm">View AI reports</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-item">
+        <a class="nav-link<%= act('/products') %>" href="/products" aria-haspopup="true">Products <%- icon('down') %></a>
+        <div class="mega" role="menu">
+          <div class="container mega-in">
+            <div class="mega-grid">
+              <p class="mega-title">AI platforms</p>
+              <% C.products.filter(p => p.platform).forEach(p => { %>
+              <a class="mega-link" href="/products/<%= p.slug %>" role="menuitem"><span class="mi"><%- icon(p.icon) %></span><span><b><%= p.name %></b><span><%= p.category %> · <%= p.does %></span></span></a>
+              <% }) %>
+              <p class="mega-title" style="margin-top:.6rem">AI employees</p>
+              <% C.products.filter(p => !p.platform).forEach(p => { %>
+              <a class="mega-link" href="/products/<%= p.slug %>" role="menuitem"><span class="mi"><%- icon(p.icon || 'agent') %></span><span><b><%= p.name %></b><span><%= p.does %></span></span></a>
+              <% }) %>
+            </div>
+            <div class="mega-feature">
+              <span class="kicker">New</span>
+              <h4>AI EZY Talent &amp; AI EZY ERP</h4>
+              <p>AI HR &amp; payroll and an AI-first ERP for finance and operations — explore every module.</p>
+              <a href="/products/ai-ezy-erp" class="btn btn-mint btn-sm">Explore AI EZY ERP</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-item has-dd">
+        <a class="nav-link<%= act('/staffing-solutions') %><%= act('/edtech') %>" href="/staffing-solutions" aria-haspopup="true">Services <%- icon('down') %></a>
+        <div class="dropdown" role="menu">
+          <a class="mega-link" href="/staffing-solutions" role="menuitem"><span class="mi"><%- icon('users') %></span><span><b>Staffing Solutions</b><span>AI, ERP &amp; cloud talent on demand</span></span></a>
+          <a class="mega-link" href="/edtech" role="menuitem"><span class="mi"><%- icon('book') %></span><span><b>EdTech</b><span>AI tutors &amp; career programs</span></span></a>
+          <a class="mega-link" href="/ai-solutions/ai-consulting" role="menuitem"><span class="mi"><%- icon('compass') %></span><span><b>AI Consulting</b><span>Audit, roadmap &amp; governance</span></span></a>
+        </div>
+      </div>
+
+      <div class="nav-item"><a class="nav-link<%= act('/why-ezyo') %>" href="/why-ezyo">Why EZYO</a></div>
+      <div class="nav-item"><a class="nav-link<%= act('/ai-reports') %>" href="/ai-reports">AI Reports</a></div>
+      <div class="nav-item"><a class="nav-link<%= act('/contact') %>" href="/contact">Contact</a></div>
+    </nav>
+
+    <div class="header-cta">
+      <a href="/contact" class="btn btn-primary btn-sm">Free AI Audit</a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-controls="drawer" aria-expanded="false"><%- icon('menu') %></button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-bg" data-close></div>
+  <div class="drawer-panel" role="dialog" aria-label="Menu">
+    <div class="drawer-head">
+      <img src="/img/ezyo-logo-sm.png" alt="EZYO" width="115" height="30">
+      <button class="burger" style="display:grid" data-close aria-label="Close menu"><%- icon('close') %></button>
+    </div>
+    <div class="drawer-body">
+      <div class="m-acc"><a href="/">Home</a></div>
+      <div class="m-acc"><button type="button" aria-expanded="false">AI Solutions <%- icon('down') %></button>
+        <div class="m-sub"><a href="/ai-solutions">All AI solutions</a><% C.aiSolutions.forEach(s => { %><a href="/ai-solutions/<%= s.slug %>"><%= s.name %></a><% }) %></div></div>
+      <div class="m-acc"><button type="button" aria-expanded="false">Industries <%- icon('down') %></button>
+        <div class="m-sub"><a href="/industries">All industries</a><% C.industries.forEach(i => { %><a href="/industries/<%= i.slug %>"><%= i.name %></a><% }) %></div></div>
+      <div class="m-acc"><button type="button" aria-expanded="false">Products <%- icon('down') %></button>
+        <div class="m-sub"><a href="/products">All products</a><% C.products.forEach(p => { %><a href="/products/<%= p.slug %>"><%= p.name %></a><% }) %></div></div>
+      <div class="m-acc"><button type="button" aria-expanded="false">Services <%- icon('down') %></button>
+        <div class="m-sub"><a href="/staffing-solutions">Staffing Solutions</a><a href="/edtech">EdTech</a><a href="/ai-solutions/ai-consulting">AI Consulting</a></div></div>
+      <div class="m-acc"><a href="/why-ezyo">Why EZYO</a></div>
+      <div class="m-acc"><a href="/ai-reports">AI Reports</a></div>
+      <div class="m-acc"><a href="/contact">Contact</a></div>
+    </div>
+    <div class="drawer-foot">
+      <a href="/contact" class="btn btn-primary">Book a free AI audit</a>
+      <a href="mailto:<%= C.site.email %>" class="btn btn-outline"><%= C.site.email %></a>
+    </div>
+  </div>
+</div>
+<main id="main">

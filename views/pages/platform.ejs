@@ -1,0 +1,254 @@
+
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<%
+  const icon = (n) => include('../partials/icon', { name: n });
+  const isTalent = pl.slug === 'ai-ezy-talent';
+%>
+
+<section class="page-hero pl-hero">
+  <div class="container">
+
+    <nav aria-label="Breadcrumb">
+      <ol class="crumbs">
+        <li><a href="/">Home</a></li>
+        <li><a href="/products">Products</a></li>
+        <li>
+          <span aria-current="page"><%= p.name %></span>
+        </li>
+      </ol>
+    </nav>
+
+    <p class="kicker" style="margin-top:1.4rem">
+      <%= pl.kicker %>
+    </p>
+
+    <h1><%= p.name %></h1>
+
+    <p class="pl-headline"><%= pl.headline %></p>
+
+    <p class="lead"><%= pl.promise %></p>
+
+    <!-- Hero Buttons -->
+    <div class="hero-ctas">
+
+      <a href="#demo" class="btn btn-mint">
+        Book a demo
+      </a>
+
+      <a href="/products/<%= pl.slug %>" class="btn btn-mint">
+        Get started with EZY HR
+      </a>
+
+      <button class="btn btn-ghost" data-open-chat>
+        Ask AI about <%= p.name %>
+      </button>
+
+    </div>
+
+  </div>
+</section>
+
+<% if (isTalent) { %>
+<section class="section" style="padding-bottom:0">
+  <div class="container">
+
+    <div class="sec-head reveal">
+      <span class="kicker">How it works</span>
+      <h2>From hire to payslip, <span class="grad-text">on autopilot.</span></h2>
+    </div>
+
+    <ol class="flow reveal">
+      <% pl.flow.forEach((f, n) => { %>
+        <li>
+          <span><%= n + 1 %></span>
+          <b><%= f %></b>
+        </li>
+      <% }) %>
+    </ol>
+
+  </div>
+</section>
+<% } %>
+
+<section class="section">
+  <div class="container">
+
+    <div class="sec-head reveal">
+      <span class="kicker">Why <%= p.name %></span>
+      <h2>Built for outcomes, <span class="grad-text">not screens.</span></h2>
+    </div>
+
+    <div class="grid g4">
+      <% pl.outcomes.forEach(o => { %>
+        <div class="card reveal">
+          <span class="ic"><%- icon('check') %></span>
+          <h3><%= o[0] %></h3>
+          <p><%= o[1] %></p>
+        </div>
+      <% }) %>
+    </div>
+
+  </div>
+</section>
+
+<section class="section alt" id="modules">
+  <div class="container">
+
+    <div class="sec-head reveal">
+      <span class="kicker">Modules</span>
+      <h2><%= pl.modules.length %> modules, <span class="grad-text">one platform.</span></h2>
+      <p class="lead">
+        Open any module for the full feature list and the AI built into it.
+      </p>
+    </div>
+
+    <div class="grid g3">
+      <% pl.modules.forEach((m, n) => { %>
+
+        <a class="card reveal" href="/products/<%= pl.slug %>/<%= m.slug %>">
+
+          <span class="card-num">
+            <%= String(n+1).padStart(2,'0') %>
+          </span>
+
+          <span class="ic">
+            <%- icon(m.icon) %>
+          </span>
+
+          <h3><%= m.name %></h3>
+
+          <p><%= m.summary %></p>
+
+          <div class="chips">
+            <span class="chip"><%= m.features.length %> features</span>
+            <span class="chip">✦ <%= m.ai.length %> AI</span>
+          </div>
+
+          <span class="link-arrow">Explore module →</span>
+
+        </a>
+
+      <% }) %>
+    </div>
+
+  </div>
+</section>
+
+<section class="section dark">
+  <div class="container">
+
+    <div class="sec-head reveal">
+      <span class="kicker">AI built in</span>
+      <h2>AI on every page, <span style="color:var(--mint)">in every workflow.</span></h2>
+    </div>
+
+    <div class="grid g3">
+      <% pl.ai.forEach(a => { %>
+        <div class="sl reveal">
+          <span class="kicker">✦ AI</span>
+          <h3><%= a[0] %></h3>
+          <p><%= a[1] %></p>
+        </div>
+      <% }) %>
+    </div>
+
+  </div>
+</section>
+
+<% if (isTalent) { %>
+<section class="section">
+  <div class="container">
+
+    <div class="sec-head reveal">
+      <span class="kicker">For every role</span>
+      <h2>What each person <span class="grad-text">gets.</span></h2>
+    </div>
+
+    <div class="grid g5 roles">
+      <% pl.roles.forEach(r => { %>
+
+        <div class="card reveal">
+          <h3><%= r[0] %></h3>
+
+          <ul class="checklist small">
+            <% r[1].forEach(i => { %>
+              <li>
+                <%- icon('check') %>
+                <span><%= i %></span>
+              </li>
+            <% }) %>
+          </ul>
+
+        </div>
+
+      <% }) %>
+    </div>
+
+  </div>
+</section>
+<% } %>
+
+<section class="section<%= isTalent ? '' : ' alt' %>" id="faq">
+  <div class="container">
+
+    <div class="sec-head reveal">
+      <span class="kicker">FAQ</span>
+      <h2><%= p.name %> <span class="grad-text">questions.</span></h2>
+    </div>
+
+    <div class="faq reveal">
+      <% pl.faqs.forEach((f, n) => { %>
+
+        <details<%= n===0 ? ' open' : '' %>>
+          <summary><%= f[0] %></summary>
+          <p><%= f[1] %></p>
+        </details>
+
+      <% }) %>
+    </div>
+
+  </div>
+</section>
+
+<section class="section alt" id="demo">
+  <div class="container split">
+
+    <div class="reveal">
+
+      <span class="kicker">Book a demo</span>
+
+      <h2 style="margin:.7rem 0 1rem">
+        See <%= p.name %> with your own data.
+      </h2>
+
+      <p class="lead">
+        A 30-minute walkthrough of the modules you need,
+        set up for your company, countries and approval rules.
+      </p>
+
+      <ul class="checklist mt-2">
+        <% pl.modules.slice(0,5).forEach(m => { %>
+          <li>
+            <%- icon('check') %>
+            <a href="/products/<%= pl.slug %>/<%= m.slug %>">
+              <%= m.name %>
+            </a>
+          </li>
+        <% }) %>
+      </ul>
+
+    </div>
+
+    <div class="form-card reveal">
+      <%- include('../partials/lead-form', {
+        source: pl.slug,
+        interest: 'AI Products (AI employees)'
+      }) %>
+    </div>
+
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,23 @@
+<%- include('../partials/head') %><%- include('../partials/header') %>
+<% const icon = (n) => include('../partials/icon', { name: n }); %>
+<%- include('../partials/page-hero', { kicker: 'Industry', title: 'AI for ' + i.name, lead: i.summary, ctas: true }) %>
+<section class="section">
+  <div class="container detail">
+    <div>
+      <div class="prose"><h2>The challenge</h2><p><%= i.intro %></p><% if (i.note) { %><p><b style="color:var(--teal)"><%= i.note %></b></p><% } %></div>
+      <div class="sec-head left mt-2"><span class="kicker">Use cases</span><h2>What AI handles</h2></div>
+      <div class="grid g2"><% i.useCases.forEach(u => { %><div class="card"><span class="ic"><%- icon(i.icon) %></span><h3><%= u %></h3></div><% }) %></div>
+      <div class="sec-head left mt-3"><span class="kicker">Recommended products</span><h2>AI employees for <%= i.name.toLowerCase() %></h2></div>
+      <div class="grid g2"><% i.products.forEach(slug => { const p = prodMap[slug]; %><a class="p-card" href="/products/<%= p.slug %>"><span class="p-cat"><%= p.category %></span><h3><%= p.name %></h3><p><%= p.description %></p><span class="p-does"><%= p.does %></span></a><% }) %></div>
+      <div class="sec-head left mt-3"><span class="kicker">Granular AI report</span><h2>Stack, KPIs &amp; 90-day plan</h2></div>
+      <div class="light-report"><%- include('../partials/report-box', { i }) %></div>
+    </div>
+    <aside>
+      <div class="box"><h3>Who it's for</h3><p style="color:var(--muted)"><%= i.customers %></p></div>
+      <div class="box dark"><h3>Book a free AI audit</h3><p style="margin-bottom:1rem">We'll map your <%= i.name.toLowerCase() %> workflows and show the first AI employee to hire.</p><a href="/contact" class="btn btn-mint">Book now</a></div>
+      <div class="box"><h3>Other industries</h3><ul class="checklist"><% C.industries.filter(x => x.slug !== i.slug).slice(0,6).forEach(x => { %><li><%- icon('arrow') %><a href="/industries/<%= x.slug %>"><%= x.name %></a></li><% }) %></ul></div>
+    </aside>
+  </div>
+</section>
+<%- include('../partials/sec-cta', { tight: true }) %>
+<%- include('../partials/footer') %>

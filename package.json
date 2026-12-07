@@ -1,0 +1,26 @@
+{
+  "name": "ezyo-website",
+  "version": "1.0.0",
+  "description": "EZYO \u2014 Everything Made EZY. Full-stack AI solutions website (Node.js + Express + EJS SSR).",
+  "main": "src/server.js",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "start": "node --no-warnings src/server.js",
+    "dev": "node --no-warnings --watch src/server.js --dev",
+    "test": "node --no-warnings scripts/smoke-test.js",
+    "export": "node --no-warnings scripts/export-static.js",
+    "export:site": "node --no-warnings scripts/export-static.js --site"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "compression": "^1.8.2",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.4",
+    "helmet": "^8.3.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "private": true
+}

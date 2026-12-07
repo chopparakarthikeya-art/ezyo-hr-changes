@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en-IN" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title><%= seo.title %></title>
+<meta name="description" content="<%= seo.description %>">
+<meta name="keywords" content="<%= seo.keywords %>">
+<meta name="robots" content="<%= seo.robots %>">
+<meta name="author" content="EZYO">
+<link rel="canonical" href="<%= seo.canonical %>">
+<link rel="alternate" hreflang="en-IN" href="<%= seo.canonical %>">
+<link rel="alternate" hreflang="x-default" href="<%= seo.canonical %>">
+<meta name="theme-color" content="#15414F">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="<%= seo.type %>">
+<meta property="og:site_name" content="EZYO">
+<meta property="og:title" content="<%= seo.title %>">
+<meta property="og:description" content="<%= seo.description %>">
+<meta property="og:url" content="<%= seo.canonical %>">
+<meta property="og:image" content="<%= seo.image %>">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="EZYO — Everything Made EZY">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="<%= seo.title %>">
+<meta name="twitter:description" content="<%= seo.description %>">
+<meta name="twitter:image" content="<%= seo.image %>">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/icon-32.png">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="preload" as="image" href="/img/ezyo-logo-sm.png">
+<link rel="stylesheet" href="/css/main.css">
+<script type="application/ld+json"><%- seo.jsonld %></script>
+<script>document.documentElement.classList.remove('no-js')</script>
+</head>
+<body data-page="<%= typeof path !== 'undefined' ? path : '/' %>">
+<a class="skip" href="#main">Skip to content</a>

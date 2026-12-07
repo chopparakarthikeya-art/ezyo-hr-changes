@@ -1,0 +1,23 @@
+<section class="section dark" id="ai-reports">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker">AI Insights</span>
+      <h2>Granular AI reports, <span style="color:var(--mint)">industry by industry.</span></h2>
+      <p class="lead">For each sector: the problem worth solving, the AI stack we deploy, the KPIs we measure and a 90-day rollout plan.</p>
+    </div>
+    <div class="rep-shell">
+      <div class="rep-tabs" role="tablist" aria-label="Industry AI reports">
+        <% C.industries.forEach((i, n) => { %><button role="tab" id="tab-<%= i.slug %>" aria-controls="rep-<%= i.slug %>" aria-selected="<%= n===0 %>" data-tab="rep-<%= i.slug %>"><%= i.name %> <small>R-<%= String(n+1).padStart(2,'0') %></small></button><% }) %>
+      </div>
+      <div>
+        <% C.industries.forEach((i, n) => { %>
+        <article class="rep<%= n===0 ? ' active' : '' %>" id="rep-<%= i.slug %>" role="tabpanel" aria-labelledby="tab-<%= i.slug %>">
+          <%- include('report-box', { i }) %>
+          <p class="mt-1"><a class="link-arrow" style="color:var(--mint)" href="/ai-reports/<%= i.slug %>">Open the full <%= i.name %> report →</a></p>
+        </article>
+        <% }) %>
+        <p class="disclaim">Readiness and complexity ratings are EZYO planning guidance. Results vary by business; we baseline your current numbers before go-live so improvements are measured, not assumed.</p>
+      </div>
+    </div>
+  </div>
+</section>

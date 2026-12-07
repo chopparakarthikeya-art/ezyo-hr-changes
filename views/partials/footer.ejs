@@ -1,0 +1,67 @@
+<% const icon = (n) => include('icon', { name: n }); %>
+</main>
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <img class="f-logo" src="/img/ezyo-logo-light.png" alt="EZYO" width="152" height="40" loading="lazy">
+        <p class="f-tag"><%= C.site.tagline %></p>
+        <p>Complete AI solutions, AI products, IT staffing and EdTech for growing businesses — built to save time, cut costs and grow sales.</p>
+        <div class="f-social">
+          <% Object.entries(C.site.social).filter(e => e[1]).forEach(([s, url]) => { %><a href="<%= url %>" target="_blank" rel="noopener" aria-label="EZYO on <%= s %>"><%- icon(s) %></a><% }) %>
+        </div>
+      </div>
+      <div>
+        <h4>AI Solutions</h4>
+        <ul><% C.aiSolutions.slice(0,6).forEach(s => { %><li><a href="/ai-solutions/<%= s.slug %>"><%= s.name.split(' (')[0].split(' & ')[0] %></a></li><% }) %><li><a href="/ai-solutions">All solutions →</a></li></ul>
+      </div>
+      <div>
+        <h4>Industries</h4>
+        <ul><% C.industries.slice(0,6).forEach(i => { %><li><a href="/industries/<%= i.slug %>"><%= i.name %></a></li><% }) %><li><a href="/industries">All industries →</a></li></ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/products/ai-ezy-talent">AI EZY Talent</a></li><li><a href="/products/ai-ezy-erp">AI EZY ERP</a></li>
+          <li><a href="/why-ezyo">Why EZYO</a></li><li><a href="/products">Products</a></li><li><a href="/staffing-solutions">Staffing Solutions</a></li>
+          <li><a href="/edtech">EdTech</a></li><li><a href="/ai-reports">AI Reports</a></li><li><a href="/contact">Contact</a></li>
+        </ul>
+        <ul style="margin-top:1rem">
+          <li><a href="mailto:<%= C.site.email %>"><%= C.site.email %></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <%= year %> EZYO · www.ezyglob.com · All rights reserved.</span>
+      <span><a href="/privacy">Privacy</a> · <a href="/sitemap.xml">Sitemap</a> · Delivery partner: <%= C.site.partner %></span>
+    </div>
+  </div>
+</footer>
+
+<button class="chat-fab" id="chatFab" aria-controls="chat" aria-expanded="false"><img src="/img/ezyo-mark.png" alt="" width="38" height="38"><span>Ask EZYO AI</span></button>
+<%
+  const pth = typeof path !== 'undefined' ? path : '/';
+  let sug = null, greet = '';
+  if (pth.startsWith('/products/ai-ezy-talent')) { sug = ['Which countries does payroll cover?', 'Does it handle PF, ESI and TDS?', 'How does attendance with geofencing work?', 'Does AI approve leave on its own?']; greet = 'Hi! Ask me anything about AI EZY Talent — payroll, attendance, recruitment, BGV, compliance or any module.'; }
+  else if (pth.startsWith('/products/ai-ezy-erp')) { sug = ['What can I do in one sentence?', 'How does 3-way match work?', 'Does it support IFRS 16 leases?', 'Does data leave our server?']; greet = 'Hi! Ask me anything about AI EZY ERP — the copilot, procure-to-pay, order-to-cash, leases, reports or any module.'; }
+  else if (pth.startsWith('/products')) { sug = ['Tell me about AI EZY Talent', 'Tell me about AI EZY ERP', 'Which AI product suits a clinic?', 'How does pricing work?']; }
+%>
+<section class="chat" id="chat" aria-label="EZYO AI assistant" role="dialog" data-suggest="<%= sug ? JSON.stringify(sug) : '' %>" data-greet="<%= greet %>">
+  <div class="chat-head">
+    <img src="/img/ezyo-mark.png" alt="" width="40" height="40">
+    <div><b>EZYO AI Assistant</b><small>● Online · replies instantly</small></div>
+    <button id="chatClose" aria-label="Close chat"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="chat-body" id="chatBody" aria-live="polite"></div>
+  <div class="sugg" id="chatSugg"></div>
+  <form class="chat-form" id="chatForm" autocomplete="off">
+    <label class="sr-only" for="chatInput">Message</label>
+    <input id="chatInput" placeholder="Ask about AI for your business…" maxlength="600">
+    <button aria-label="Send"><%- icon('send') %></button>
+  </form>
+</section>
+
+<script src="/js/ai-engine.js" defer></script>
+<script src="/js/app.js" defer></script>
+</body>
+</html>

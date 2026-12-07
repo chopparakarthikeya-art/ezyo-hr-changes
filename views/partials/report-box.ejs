@@ -1,0 +1,12 @@
+<div class="rep-box">
+  <div class="rep-head">
+    <div><span class="kicker">AI Report · <%= i.name %></span><h3 style="margin-top:.5rem">AI for <%= i.name %></h3><p><%= i.intro %></p></div>
+    <div class="score">Readiness<div class="meter"><% for (let k=1;k<=5;k++){ %><i class="<%= k <= i.report.readiness ? 'on' : '' %>"></i><% } %></div>Complexity · <%= i.report.complexity %></div>
+  </div>
+  <div class="rep-grid">
+    <div class="rep-card"><h4>AI stack deployed</h4><ul><% i.report.stack.forEach(s => { %><li><%= s %></li><% }) %></ul></div>
+    <div class="rep-card"><h4>KPIs we track</h4><table class="kpi"><thead><tr><th scope="col">Metric</th><th scope="col">Target</th></tr></thead><tbody><% i.report.kpis.forEach(k => { %><tr><td><%= k[0] %></td><td><%= k[1] === 'up' ? '▲ increase' : '▼ reduce' %></td></tr><% }) %></tbody></table></div>
+    <div class="rep-card span2"><h4>90-day rollout</h4><div class="timeline"><% ['Days 1–30','Days 31–60','Days 61–90'].forEach((d, n) => { %><div class="phase"><b><%= d %></b><span><%= i.report.rollout[n] %></span></div><% }) %></div></div>
+    <div class="rep-card span2"><h4>Guardrails</h4><ul><% i.report.guardrails.forEach(g => { %><li><%= g %></li><% }) %></ul></div>
+  </div>
+</div>

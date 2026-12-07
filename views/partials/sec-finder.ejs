@@ -1,0 +1,28 @@
+<section class="section" id="ai-finder">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker">AI Solution Finder</span>
+      <h2>Find your first AI employee <span class="grad-text">in 30 seconds.</span></h2>
+      <p class="lead">Tell us about your business. Our AI engine recommends products, estimates hours saved and drafts a 90-day plan.</p>
+    </div>
+    <div class="finder">
+      <form id="finderForm" class="reveal">
+        <div class="field"><label for="f-industry">Your industry</label>
+          <select id="f-industry" name="industry"><option value="">Select industry</option><% C.industries.forEach(i => { %><option value="<%= i.slug %>"><%= i.name %></option><% }) %></select></div>
+        <fieldset class="field"><legend>Where do you lose the most time?</legend>
+          <div class="checks">
+            <% [['calls','Missed calls & bookings'],['queries','Repetitive customer questions'],['leads','Slow lead follow-up'],['invoices','Invoices & bookkeeping'],['reports','Manual reporting'],['marketing','Content & marketing'],['hiring','Hiring & CV screening'],['inventory','Stock & inventory'],['erp','Spreadsheets & disconnected systems'],['payroll','Payroll & HR compliance']].forEach(c => { %>
+            <label><input type="checkbox" name="challenges" value="<%= c[0] %>"> <%= c[1] %></label><% }) %>
+          </div></fieldset>
+        <div class="row2">
+          <div class="field"><label for="f-team">Team size</label><input id="f-team" name="teamSize" type="number" min="1" max="10000" value="10" inputmode="numeric"></div>
+          <div class="field"><label for="f-hours">Hours/week on these tasks</label><input id="f-hours" name="hoursPerWeek" type="number" min="1" max="2000" value="30" inputmode="numeric"></div>
+        </div>
+        <button class="btn btn-primary" type="submit">Get my AI recommendation</button>
+      </form>
+      <div class="result reveal" id="finderResult" aria-live="polite">
+        <div class="empty"><img src="/img/ezyo-mark.png" alt="" width="90" height="90" loading="lazy"><p>Your personalised AI plan will appear here.</p></div>
+      </div>
+    </div>
+  </div>
+</section>

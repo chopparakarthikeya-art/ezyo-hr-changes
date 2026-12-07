@@ -1,0 +1,9 @@
+<section class="page-hero">
+  <div class="container">
+    <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li><% seo.crumbs.forEach(c => { %><li><% if (c === seo.crumbs[seo.crumbs.length-1]) { %><span aria-current="page"><%= c.name %></span><% } else { %><a href="<%= c.path %>"><%= c.name %></a><% } %></li><% }) %></ol></nav>
+    <p class="kicker" style="margin-top:1.4rem"><%= kicker %></p>
+    <h1><%- title %></h1>
+    <p class="lead"><%= lead %></p>
+    <% if (typeof ctas !== 'undefined' && ctas) { %><div class="hero-ctas"><a href="/contact" class="btn btn-mint">Book a free AI audit</a><a href="/#ai-finder" class="btn btn-ghost">Try the AI Solution Finder</a></div><% } %>
+  </div>
+</section>

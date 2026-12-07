@@ -1,0 +1,19 @@
+<form class="lead-form" data-source="<%= typeof source !== 'undefined' ? source : 'contact' %>" novalidate>
+  <div class="row2">
+    <div class="field"><label for="l-name">Full name *</label><input id="l-name" name="name" required autocomplete="name"></div>
+    <div class="field"><label for="l-email">Work email *</label><input id="l-email" name="email" type="email" required autocomplete="email"></div>
+  </div>
+  <div class="row2">
+    <div class="field"><label for="l-company">Company</label><input id="l-company" name="company" autocomplete="organization"></div>
+    <div class="field"><label for="l-phone">Phone</label><input id="l-phone" name="phone" type="tel" autocomplete="tel"></div>
+  </div>
+  <div class="field"><label for="l-interest">I'm interested in</label>
+    <select id="l-interest" name="interest">
+      <% ['AI Solutions & Automation','AI Products (AI employees)','AI Voice Calling','Staffing Solutions','EdTech & Training','Industry AI Report','Partnership'].forEach(o => { %><option<%= (typeof interest !== 'undefined' && interest === o) ? ' selected' : '' %>><%= o %></option><% }) %>
+    </select></div>
+  <div class="field"><label for="l-msg">What would you like to automate?</label><textarea id="l-msg" name="message" placeholder="e.g. We miss calls after 7 pm and follow up leads manually…"></textarea></div>
+  <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button class="btn btn-primary" type="submit">Request my free AI audit →</button>
+  <p class="form-msg" role="status"></p>
+  <p class="tiny mt-1">By submitting, you agree to our <a href="/privacy" style="text-decoration:underline">privacy policy</a>. We never share your data.</p>
+</form>

@@ -1,0 +1,26 @@
+<%- include('../partials/head') %><%- include('../partials/header') %>
+<% const icon = (n) => include('../partials/icon', { name: n }); %>
+<%- include('../partials/page-hero', { kicker: 'AI Solution', title: s.name, lead: s.summary, ctas: true }) %>
+<section class="section">
+  <div class="container detail">
+    <div>
+      <div class="sec-head left"><span class="kicker">Capabilities</span><h2>What it does for you</h2></div>
+      <div class="grid g2">
+        <% s.capabilities.forEach(c => { %><div class="card"><span class="ic"><%- icon('check') %></span><h3><%= c %></h3></div><% }) %>
+      </div>
+      <div class="sec-head left mt-3"><span class="kicker">Use cases</span><h2>Where clients use it</h2></div>
+      <div class="grid g3"><% s.useCases.forEach(u => { %><div class="card"><span class="ic"><%- icon(s.icon) %></span><h3><%= u %></h3></div><% }) %></div>
+      <% if (s.products.length) { %>
+      <div class="sec-head left mt-3"><span class="kicker">Related products</span><h2>Ready-made AI employees</h2></div>
+      <div class="grid g3"><% s.products.forEach(slug => { const p = prodMap[slug]; %><a class="p-card" href="/products/<%= p.slug %>"><span class="p-cat"><%= p.category %></span><h3><%= p.name %></h3><p><%= p.description.split('.')[0] %>.</p><span class="p-does"><%= p.does %></span></a><% }) %></div>
+      <% } %>
+    </div>
+    <aside>
+      <div class="box"><h3>Technology</h3><div class="chips"><% s.tech.forEach(t => { %><span class="chip"><%= t %></span><% }) %></div></div>
+      <div class="box dark"><span class="kicker" style="color:var(--mint)">Free</span><h3 style="margin-top:.5rem">Get a free AI audit</h3><p style="margin-bottom:1rem">See where <%= s.name.split(' (')[0] %> fits in your business and what it should save.</p><a href="/contact" class="btn btn-mint">Book now</a></div>
+      <div class="box"><h3>Other AI solutions</h3><ul class="checklist"><% C.aiSolutions.filter(x => x.slug !== s.slug).slice(0,5).forEach(x => { %><li><%- icon('arrow') %><a href="/ai-solutions/<%= x.slug %>"><%= x.name %></a></li><% }) %></ul></div>
+    </aside>
+  </div>
+</section>
+<%- include('../partials/sec-cta', { tight: true }) %>
+<%- include('../partials/footer') %>

@@ -1,0 +1,16 @@
+<%- include('../partials/head') %><%- include('../partials/header') %>
+<% const icon = (n) => include('../partials/icon', { name: n }); %>
+<%- include('../partials/page-hero', { kicker: 'Contact', title: 'Book a free <span style="color:var(--mint)">AI audit.</span>', lead: 'Tell us where your team loses the most time. In 30 minutes we will show you which AI employee to hire first and what it should save.' }) %>
+<section class="section">
+  <div class="container contact-grid">
+    <div>
+      <div class="c-item"><span class="ic"><%- icon('mail') %></span><div><small>Email</small><b><a href="mailto:<%= C.site.email %>"><%= C.site.email %></a></b></div></div>
+      <div class="c-item"><span class="ic"><%- icon('globe') %></span><div><small>Website</small><b>www.ezyglob.com</b></div></div>
+      <div class="c-item"><span class="ic"><%- icon('clock') %></span><div><small>Response time</small><b>Within one business day</b></div></div>
+      <div class="box dark mt-2"><h3>Prefer to chat?</h3><p style="margin-bottom:1rem">Our AI assistant can answer questions about products, industries and pricing right now.</p><button class="btn btn-mint" data-open-chat>Ask EZYO AI</button></div>
+    </div>
+    <div class="form-card"><%- include('../partials/lead-form', { source: 'contact' }) %></div>
+  </div>
+</section>
+<%- include('../partials/sec-faq') %>
+<%- include('../partials/footer') %>

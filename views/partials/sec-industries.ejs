@@ -1,0 +1,24 @@
+<% const icon = (n) => include('icon', { name: n }); %>
+<section class="section alt" id="industries">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker">Industries</span>
+      <h2>AI built for the way <span class="grad-text">your industry</span> works.</h2>
+      <p class="lead">We start from the recurring problems each sector already pays to solve, then sell measurable outcomes — not software licences.</p>
+    </div>
+    <div class="grid g3">
+      <% C.industries.forEach(i => { %>
+      <article class="card reveal">
+        <span class="ic"><%- icon(i.icon) %></span>
+        <h3><a href="/industries/<%= i.slug %>"><%= i.name %></a></h3>
+        <p><%= i.summary %></p>
+        <div class="chips"><% i.useCases.forEach(u => { %><span class="chip"><%= u %></span><% }) %></div>
+        <p class="who"><b>For:</b> <%= i.customers %></p>
+        <% if (i.note) { %><p class="note"><%= i.note %></p><% } %>
+        <a class="link-arrow" href="/industries/<%= i.slug %>">AI for <%= i.name %> →</a>
+      </article>
+      <% }) %>
+    </div>
+    <div class="chips mt-2 reveal" style="justify-content:center"><span class="chip" style="background:var(--navy);color:#fff">Also watching</span><% C.watching.forEach(w => { %><span class="chip"><%= w %></span><% }) %></div>
+  </div>
+</section>

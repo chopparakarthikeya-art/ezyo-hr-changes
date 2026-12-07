@@ -1,0 +1,19 @@
+<%- include('../partials/head') %><%- include('../partials/header') %>
+<% const icon = (n) => include('../partials/icon', { name: n }); %>
+<%- include('../partials/page-hero', { kicker: 'EdTech', title: 'Learning that <span style="color:var(--mint)">adapts to every learner.</span>', lead: C.edtech.intro }) %>
+<section class="section">
+  <div class="container">
+    <div class="sec-head reveal"><span class="kicker">Offerings</span><h2>AI-powered education</h2></div>
+    <div class="grid g4"><% C.edtech.offerings.forEach(m => { %><div class="card reveal"><span class="ic"><%- icon('book') %></span><h3><%= m[0] %></h3><p><%= m[1] %></p></div><% }) %></div>
+    <div class="sec-head reveal mt-3"><span class="kicker">Career programs</span><h2>Learn → Certify → <span class="grad-text">Get placed</span></h2><p class="lead">Job-ready programs whose graduates feed directly into EZYO Staffing.</p></div>
+    <div class="grid g4"><% C.edtech.programs.forEach(p => { %><div class="card reveal"><span class="ic"><%- icon('star') %></span><h3><%= p %></h3></div><% }) %></div>
+  </div>
+</section>
+<section class="section alt">
+  <div class="container split">
+    <div class="reveal"><span class="kicker">Who it's for</span><h2 style="margin:.7rem 0 1rem">Students, schools, coaching centres &amp; companies</h2><div class="chips"><% C.edtech.audiences.forEach(a => { %><span class="chip" style="font-size:.9rem;padding:.5rem .9rem"><%= a %></span><% }) %></div>
+      <div class="light-report mt-2"><%- include('../partials/report-box', { i: indMap['education'] }) %></div></div>
+    <div class="form-card reveal" style="align-self:start"><h3 style="margin-bottom:1rem">Enquire about a program</h3><%- include('../partials/lead-form', { source: 'edtech', interest: 'EdTech & Training' }) %></div>
+  </div>
+</section>
+<%- include('../partials/footer') %>

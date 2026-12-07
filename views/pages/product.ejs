@@ -1,0 +1,21 @@
+<%- include('../partials/head') %><%- include('../partials/header') %>
+<% const icon = (n) => include('../partials/icon', { name: n }); %>
+<%- include('../partials/page-hero', { kicker: p.category + ' · AI Product', title: p.name, lead: p.description, ctas: true }) %>
+<section class="section">
+  <div class="container detail">
+    <div>
+      <div class="sec-head left"><span class="kicker">Features</span><h2><%= p.does %>.</h2></div>
+      <div class="grid g2"><% p.features.forEach(f => { %><div class="card"><span class="ic"><%- icon('check') %></span><h3><%= f %></h3></div><% }) %></div>
+      <div class="sec-head left mt-3"><span class="kicker">How it works</span><h2>Live in 2–4 weeks</h2></div>
+      <div class="steps"><% C.process.forEach(s => { %><div class="step"><b><%= s[0] %></b><span><%= s[1] %></span></div><% }) %></div>
+      <div class="sec-head left mt-3"><span class="kicker">Industries</span><h2>Best for</h2></div>
+      <div class="grid g2"><% p.industries.forEach(slug => { const i = indMap[slug]; %><a class="card" href="/industries/<%= i.slug %>"><span class="ic"><%- icon(i.icon) %></span><h3><%= i.name %></h3><p><%= i.summary %></p></a><% }) %></div>
+    </div>
+    <aside>
+      <div class="box dark"><span class="kicker" style="color:var(--mint)">Pricing</span><h3 style="margin-top:.5rem">Setup + monthly subscription</h3><p style="margin-bottom:1rem">Integration and training on your business, then hosting, monitoring and continuous improvement every month.</p><a href="/contact" class="btn btn-mint">Get a demo &amp; quote</a></div>
+      <div class="box"><h3>Other AI employees</h3><ul class="checklist"><% C.products.filter(x => x.slug !== p.slug).slice(0,6).forEach(x => { %><li><%- icon('arrow') %><a href="/products/<%= x.slug %>"><%= x.name %></a></li><% }) %></ul></div>
+    </aside>
+  </div>
+</section>
+<%- include('../partials/sec-cta', { tight: true }) %>
+<%- include('../partials/footer') %>

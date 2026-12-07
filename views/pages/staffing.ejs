@@ -1,0 +1,18 @@
+<%- include('../partials/head') %><%- include('../partials/header') %>
+<% const icon = (n) => include('../partials/icon', { name: n }); %>
+<%- include('../partials/page-hero', { kicker: 'Staffing Solutions', title: 'Talent on demand — <span style="color:var(--mint)">screened by AI, vetted by people.</span>', lead: C.staffing.intro }) %>
+<section class="section">
+  <div class="container">
+    <div class="sec-head reveal"><span class="kicker">Engagement models</span><h2>Hire the way that suits you</h2></div>
+    <div class="grid g4"><% C.staffing.models.forEach(m => { %><div class="card reveal"><span class="ic"><%- icon('users') %></span><h3><%= m[0] %></h3><p><%= m[1] %></p></div><% }) %></div>
+    <div class="sec-head reveal mt-3"><span class="kicker">Process</span><h2>From brief to deployed in days</h2></div>
+    <div class="steps"><% C.staffing.steps.forEach(s => { %><div class="step reveal"><b><%= s[0] %></b><span><%= s[1] %></span></div><% }) %></div>
+  </div>
+</section>
+<section class="section alt">
+  <div class="container split">
+    <div class="reveal"><span class="kicker">Skills we place</span><h2 style="margin:.7rem 0 1rem">AI, ERP, cloud &amp; security specialists</h2><div class="chips"><% C.staffing.skills.forEach(s => { %><span class="chip" style="font-size:.9rem;padding:.5rem .9rem"><%= s %></span><% }) %></div></div>
+    <div class="form-card reveal"><h3 style="margin-bottom:1rem">Tell us who you need</h3><%- include('../partials/lead-form', { source: 'staffing', interest: 'Staffing Solutions' }) %></div>
+  </div>
+</section>
+<%- include('../partials/footer') %>

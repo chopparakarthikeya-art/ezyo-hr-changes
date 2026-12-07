@@ -1,0 +1,22 @@
+<%- include('../partials/head') %><%- include('../partials/header') %>
+<% const icon = (n) => include('../partials/icon', { name: n }); %>
+<%- include('../partials/page-hero', { kicker: 'AI Reports', title: 'Granular AI reports, <span style="color:var(--mint)">industry by industry.</span>', lead: 'The problem worth solving, the AI stack, KPIs to measure and a 90-day rollout — use them to scope your first project.' }) %>
+<section class="section alt">
+  <div class="container">
+    <div class="grid g3">
+      <% C.industries.forEach((i, n) => { %>
+      <a class="card reveal" href="/ai-reports/<%= i.slug %>">
+        <span class="card-num">R-<%= String(n+1).padStart(2,'0') %></span>
+        <span class="ic"><%- icon('report') %></span>
+        <h3><%= i.name %> AI Report</h3>
+        <p><%= i.intro %></p>
+        <div class="chips"><span class="chip">Readiness <%= i.report.readiness %>/5</span><span class="chip">Complexity: <%= i.report.complexity %></span></div>
+        <span class="link-arrow">Read report →</span>
+      </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<%- include('../partials/sec-reports') %>
+<%- include('../partials/sec-finder') %>
+<%- include('../partials/footer') %>

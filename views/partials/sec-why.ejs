@@ -1,0 +1,20 @@
+<% const icon = (n) => include('icon', { name: n }); %>
+<section class="section" id="why-ezyo">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker">Why EZYO</span>
+      <h2>Nine reasons. <span class="grad-text">Three promises.</span></h2>
+      <p class="lead">Built on the enterprise IT, ERP and managed-services heritage of <%= C.site.partner %> — now focused on AI transformation for growing businesses.</p>
+    </div>
+    <div class="grid g3">
+      <% C.why.forEach(w => { %>
+      <article class="why-card reveal">
+        <p class="trio"><%= w.trio[0] %>, <%= w.trio[1] %>, <em><%= w.trio[2] %>.</em></p>
+        <ul><% w.points.forEach(p => { %><li><%- icon('check') %><span><b><%= p[0] %>:</b> <%= p[1] %></span></li><% }) %></ul>
+      </article>
+      <% }) %>
+    </div>
+    <div class="sec-head reveal mt-3" style="margin-bottom:2rem"><span class="kicker">How we deliver</span></div>
+    <div class="steps"><% C.process.forEach(s => { %><div class="step reveal"><b><%= s[0] %></b><span><%= s[1] %></span></div><% }) %></div>
+  </div>
+</section>

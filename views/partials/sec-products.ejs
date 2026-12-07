@@ -1,0 +1,28 @@
+<section class="section dark" id="products">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker">Products</span>
+      <h2>AI platforms &amp; AI employees, <span style="color:var(--mint)">ready to use.</span></h2>
+      <p class="lead">AI EZY Talent and AI EZY ERP run core business functions end to end; our AI employees each take over one job. Every product is a working system you plug into WhatsApp, phone lines, your CRM, ERP or accounts — configured for your business and improved every month.</p>
+    </div>
+    <div class="grid g4">
+      <% C.products.forEach(p => { %>
+      <a class="p-card reveal" href="/products/<%= p.slug %>">
+        <span class="p-cat"><%= p.category %><% if (p.platform) { %> · <span style="color:var(--mint)">New</span><% } %></span>
+        <h3><%= p.name %></h3>
+        <p><%= p.description.split('.')[0] %>.</p>
+        <span class="p-does"><%= p.does %></span>
+      </a>
+      <% }) %>
+    </div>
+    <div class="grid g3 mt-2">
+      <% C.serviceLines.forEach(s => { %>
+      <article class="sl reveal"><span class="kicker">Service line</span><h3><%= s.name %></h3><p><%= s.text %></p><p class="rev">Revenue model: <%= s.revenue %></p></article>
+      <% }) %>
+    </div>
+    <div class="pricing-bar reveal" id="pricing">
+      <p><b style="color:#fff">How you pay:</b> a one-time setup to integrate and train the system on your business, then a monthly subscription for hosting, monitoring and continuous improvement. No long lock-ins.</p>
+      <a href="/contact" class="btn btn-mint">Get a product demo</a>
+    </div>
+  </div>
+</section>
